@@ -1,0 +1,185 @@
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    color-scheme: dark;
+    font-family: Arial, sans-serif;
+    background: #111111;
+    color: #eeeeee;
+    line-height: 1.5;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+}
+
+.app {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+h1 {
+    margin: 0;
+    color: #ff8a3d;
+    font-size: 32px;
+}
+
+.subtitle {
+    margin: 4px 0 0;
+    color: #aaaaaa;
+}
+
+.field {
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.optional {
+    color: #aaaaaa;
+    font-weight: normal;
+}
+
+textarea,
+select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    background: #202020;
+    color: #eeeeee;
+    font: inherit;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+textarea::placeholder {
+    color: #969696;
+}
+
+textarea:focus,
+select:focus {
+    outline: 2px solid #ff8a3d;
+    outline-offset: 2px;
+}
+
+.hint {
+    margin: 8px 0 0;
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    background: #ff8a3d;
+    color: #111111;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #ffa361;
+}
+
+button:focus-visible {
+    outline: 2px solid #eeeeee;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+textarea:disabled,
+select:disabled {
+    opacity: 0.7;
+}
+
+.result {
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px solid #444444;
+    border-left: 4px solid #ff8a3d;
+    border-radius: 8px;
+    background: #202020;
+    overflow-wrap: anywhere;
+}
+
+.result h2 {
+    margin: 0 0 8px;
+    color: #aaaaaa;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+#answer {
+    margin: 0;
+    font-size: 22px;
+    font-weight: bold;
+    white-space: pre-wrap;
+}
+
+.details {
+    margin: 12px 0 0;
+    color: #bbbbbb;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.details:empty {
+    display: none;
+}
+
+.result.error {
+    border-left-color: #ff7777;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    .logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

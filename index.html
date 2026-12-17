@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AskClef</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/png" href="/ClefLogo.png">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <main class="app">
+        <header>
+            <img class="logo" src="/ClefLogo.png" alt="">
+            <div>
+                <h1>AskClef</h1>
+                <p class="subtitle">A simple local decision tool.</p>
+            </div>
+        </header>
+
+        <form id="decisionForm">
+            <div class="field">
+                <label for="question">Your question</label>
+                <textarea
+                    id="question"
+                    rows="3"
+                    maxlength="8000"
+                    placeholder="What would you like to decide?"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="field">
+                <label for="type">Decision type</label>
+                <select id="type">
+                    <option value="yesno">Yes / No</option>
+                    <option value="choice">Multiple Choice</option>
+                    <option value="score">Score</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="context">
+                    Context <span class="optional">(optional)</span>
+                </label>
+                <textarea
+                    id="context"
+                    rows="4"
+                    maxlength="16000"
+                    placeholder="Add relevant facts, constraints, or background."
+                ></textarea>
+            </div>
+
+            <div id="optionsSection" class="field" hidden>
+                <label id="optionsLabel" for="options">
+                    Options — one per line
+                </label>
+                <textarea
+                    id="options"
+                    rows="5"
+                    maxlength="8000"
+                    aria-describedby="optionsHint"
+                ></textarea>
+                <p id="optionsHint" class="hint"></p>
+            </div>
+
+            <button id="ask" type="submit">Ask Clef</button>
+        </form>
+
+        <section
+            id="result"
+            class="result"
+            aria-live="polite"
+            aria-atomic="true"
+            aria-busy="false"
+            hidden
+        >
+            <h2 id="resultTitle">Answer</h2>
+            <p id="answer"></p>
+            <p id="resultDetails" class="details"></p>
+        </section>
+    </main>
+</body>
+</html>
